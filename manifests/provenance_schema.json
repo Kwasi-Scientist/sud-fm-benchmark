@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Kwasi-Scientist/sud-fm-benchmark/manifests/provenance_schema.json",
+  "title": "FAIR4RS Run Provenance Manifest",
+  "type": "object",
+  "required": [
+    "run_id",
+    "timestamp_utc",
+    "git_commit",
+    "workflow_version",
+    "input_manifest_sha256",
+    "config_sha256",
+    "random_seeds",
+    "executor",
+    "outputs_sha256"
+  ],
+  "properties": {
+    "run_id": { "type": "string" },
+    "timestamp_utc": { "type": "string", "format": "date-time" },
+    "git_commit": { "type": "string" },
+    "git_dirty": { "type": "boolean" },
+    "workflow_version": { "type": "string" },
+    "input_manifest_sha256": { "type": "string" },
+    "reference_sha256": { "type": "object", "additionalProperties": { "type": "string" } },
+    "environment_lock_sha256": { "type": "string" },
+    "config_sha256": { "type": "string" },
+    "random_seeds": { "type": "object" },
+    "executor": {
+      "type": "object",
+      "required": ["os", "python_version", "device"],
+      "properties": {
+        "os": { "type": "string" },
+        "python_version": { "type": "string" },
+        "device": { "type": "string" },
+        "gpu_name": { "type": ["string", "null"] },
+        "cuda_version": { "type": ["string", "null"] },
+        "pytorch_version": { "type": ["string", "null"] }
+      }
+    },
+    "outputs_sha256": { "type": "object", "additionalProperties": { "type": "string" } }
+  }
+}
