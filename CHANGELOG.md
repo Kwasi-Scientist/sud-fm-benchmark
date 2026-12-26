@@ -16,3 +16,9 @@ All notable changes to `sud-fm-benchmark` are documented here alongside human ap
 - Built deterministic 12-donor × 2-substance × 3-cell-class synthetic DLPFC fixtures (`tests/conftest.py`) including duplicate-HGNC collision, HIV-positive exclusion, null donor-random-effect, and positive glial `NFKB1`/`STAT3` fixtures.
 - Authored all 6 Stage 04 ("Red") specification-derived test layers (`5 passed`, `16 xfailed` on `NotImplementedError`, `1 deselected` slow).
 
+### Ticket T3 (`feat/t3-ingest-qc-gene-map`)
+- Implemented FAIR4RS provenance writer (`provenance.py`), GENCODE Ensembl↔HGNC mapping with sparse CSR duplicate-symbol raw count summing (`gene_mapping.py`), ADR-001 sparse CSR integer & HIV/region donor guards (`data_ingest.py`), and post-mortem QC + per-donor 3-MAD audit + cell-class harmonization + donor-balanced subsampling (`qc_harmonize.py`).
+- Completed live NeMO SCORCH `U01DA053631_kellis` pre-flight check (2026-12-26): confirmed technical QC CSVs and counts are open HTTP 200, while donor-level HIV/diagnosis metadata is controlled-access, activating ADR-001's CUD caudate glial-only contingency (`PMC11982542`) unless portal metadata is supplied.
+- Promoted all 4 T3 Stage 04 Red tests to Green and added 5 new unit tests in `tests/unit/test_t3_qc_provenance.py` (`14 passed, 12 xfailed, 1 deselected`).
+
+

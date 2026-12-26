@@ -60,7 +60,9 @@ datasets:
     open_access: true
     hiv_filter_required: true
     expected_donors: null
-    status: "verified_http_200_pending_donor_table"
+    # Pre-flight 2026-12-26: open HTTP exposes technical *_library_metrics.csv + counts only;
+    # donor-level HIV/diagnosis table is not open -> ADR-001 CUD caudate glial contingency active unless portal table supplied.
+    status: "verified_http_200_donor_table_controlled_adr001_active"
     sha256: "PENDING_DOWNLOAD_VERIFICATION"
 
   - id: "ctrl_psychad_hbcc_dlpfc"
