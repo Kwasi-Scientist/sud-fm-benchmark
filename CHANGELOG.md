@@ -10,3 +10,9 @@ All notable changes to `sud-fm-benchmark` are documented here alongside human ap
 
 ### Ticket T1 (`feat/t1-repo-scaffold`)
 - Initialized Python 3.12 `uv` project, strict Pydantic v2 config schemas, `configs/`, `manifests/`, `docs/decisions/ADR-001`–`003`, `docs/methods/parameter_justifications.md`, `workflows/Snakefile`, package skeleton, and GitHub Actions CI.
+
+### Ticket T2 (`feat/t2-red-test-suite`)
+- Added 13 typed pipeline module stubs (`provenance`, `gene_mapping`, `data_ingest`, `qc_harmonize`, `splits`, `baselines/*`, `foundation/*`, `evaluation/*`) raising `NotImplementedError`.
+- Built deterministic 12-donor × 2-substance × 3-cell-class synthetic DLPFC fixtures (`tests/conftest.py`) including duplicate-HGNC collision, HIV-positive exclusion, null donor-random-effect, and positive glial `NFKB1`/`STAT3` fixtures.
+- Authored all 6 Stage 04 ("Red") specification-derived test layers (`5 passed`, `16 xfailed` on `NotImplementedError`, `1 deselected` slow).
+
