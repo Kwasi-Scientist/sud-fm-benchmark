@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+title: "sud-fm-benchmark: Critical Benchmarking of Single-Cell Foundation Models vs. Probabilistic Models on Human Brain SUD snRNA-seq"
+message: "If you use this benchmark or code, please cite it using the metadata below."
+type: software
+authors:
+  - family-names: Osae-Kwapong
+    given-names: Kwasi
+repository-code: "https://github.com/Kwasi-Scientist/sud-fm-benchmark"
+license: MIT
+version: 0.1.0
+date-released: "2026-12-26"
+keywords:
+  - single-nucleus RNA-seq
+  - foundation models
+  - Geneformer
+  - scGPT
+  - scVI
+  - substance use disorder
+  - dorsolateral prefrontal cortex
+  - donor-level cross-validation

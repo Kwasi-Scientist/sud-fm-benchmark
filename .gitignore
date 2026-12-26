@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Bioinformatics raw data & large artifacts (tracked by SHA256 in manifests/)
+data/raw/
+data/interim/
+data/processed/
+embeddings/
+outputs/
+*.h5ad
+*.h5
+*.mtx
+*.mtx.gz
+*.fastq
+*.fastq.gz
+*.bam
+*.bai
+*.parquet
+
+# Notebooks & OS
+.ipynb_checkpoints/
+.DS_Store
+.snakemake/
+.env
