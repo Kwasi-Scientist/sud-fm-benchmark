@@ -21,4 +21,9 @@ All notable changes to `sud-fm-benchmark` are documented here alongside human ap
 - Completed live NeMO SCORCH `U01DA053631_kellis` pre-flight check (2026-12-26): confirmed technical QC CSVs and counts are open HTTP 200, while donor-level HIV/diagnosis metadata is controlled-access, activating ADR-001's CUD caudate glial-only contingency (`PMC11982542`) unless portal metadata is supplied.
 - Promoted all 4 T3 Stage 04 Red tests to Green and added 5 new unit tests in `tests/unit/test_t3_qc_provenance.py` (`14 passed, 12 xfailed, 1 deselected`).
 
+### Ticket T4 (`feat/t4-donor-splits`)
+- Implemented donor uniqueness validation, strict zero-overlap donor-grouped stratified CV (`build_donor_cv_splits`) with small-cohort fold adaptation, naive nucleus-level CV (`build_naive_nucleus_cv_splits`) for $\Delta_{\text{leak}}$ ablation, cross-substance transfer splits (`build_cross_substance_split`), donor-level label permutations (`generate_donor_label_permutations`), and exact Phipson & Smyth (2010, PMID:21044043) $(b+1)/(B+1)$ permutation p-values (`exact_permutation_pvalue`) in `splits.py`.
+- Promoted both T4 Stage 04 Red tests to Green and added 6 new unit tests in `tests/unit/test_t4_splits.py`.
+
+
 

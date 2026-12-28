@@ -23,7 +23,6 @@ def test_calibration_metrics_analytical_values() -> None:
     assert 0.0 <= metrics.ece_quantile <= 1.0
 
 
-@pytest.mark.xfail(strict=True, raises=NotImplementedError, reason="Stage 04 Red test -> T4")
 def test_exact_phipson_smyth_permutation_pvalue_never_zero() -> None:
     assert np.isclose(exact_permutation_pvalue(0, 200), 1.0 / 201.0)
     assert np.isclose(exact_permutation_pvalue(0, 1000), 1.0 / 1001.0)

@@ -15,7 +15,6 @@ from sud_fm_bench.evaluation.pooling import pool_embeddings_by_donor_cell_class
 from sud_fm_bench.splits import build_donor_cv_splits
 
 
-@pytest.mark.xfail(strict=True, raises=NotImplementedError, reason="Stage 04 Red test -> T4")
 @settings(max_examples=10, deadline=None)
 @given(seed=st.integers(min_value=0, max_value=10_000))
 def test_donor_cv_has_zero_donor_overlap_across_all_seeds(
