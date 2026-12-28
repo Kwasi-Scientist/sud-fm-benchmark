@@ -94,3 +94,16 @@ def test_colab_notebooks_are_valid_json_with_pubmed_citations(nb_name: str) -> N
     if "scgpt" in nb_name:
         assert "fast_transformer is False" in full_text
         assert "pytorch_sdpa" in full_text
+
+
+def test_colab_pilot_prep_notebook_contract() -> None:
+    nb_path = REPO_ROOT / "notebooks" / "00_colab_pilot_prepare_gse141552.ipynb"
+    assert nb_path.is_file()
+    nb = json.loads(nb_path.read_text(encoding="utf-8"))
+    assert nb["nbformat"] == 4
+    full_text = "\n".join("".join(cell.get("source", [])) for cell in nb["cells"])
+    assert "GSE141552_RAW.tar" in full_text
+    # Ensure technical replicates GSM4206904 & GSM4206905 both map to GSE141552_598C
+    assert full_text.count("GSE141552_598C") >= 2
+    assert "assert_raw_csr_integer_counts" in full_text
+    assert "compute_qc_and_filter" in full_text
