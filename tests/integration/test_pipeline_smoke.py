@@ -6,7 +6,6 @@ from pathlib import Path
 
 import anndata as ad
 import pandas as pd
-import pytest
 from scipy import sparse
 
 from sud_fm_bench.baselines.pca_linear import fit_transform_hvg_pca
@@ -45,7 +44,6 @@ def test_hiv_positive_donor_is_strictly_excluded_and_audited(
     assert len(audit_df) >= 1
 
 
-@pytest.mark.xfail(strict=True, raises=NotImplementedError, reason="Stage 04 Red test -> T3-T5")
 def test_end_to_end_synthetic_smoke_pipeline(
     synthetic_dlpfc_bundle: tuple[ad.AnnData, pd.DataFrame],
 ) -> None:

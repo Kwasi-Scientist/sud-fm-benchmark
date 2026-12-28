@@ -5,13 +5,11 @@ from __future__ import annotations
 import anndata as ad
 import numpy as np
 import pandas as pd
-import pytest
 from scipy import sparse
 
 from sud_fm_bench.baselines.pseudobulk_de import aggregate_pseudobulk_counts
 
 
-@pytest.mark.xfail(strict=True, raises=NotImplementedError, reason="Stage 04 Red test -> T5")
 def test_pseudobulk_exact_hand_calculated_sums_and_floor() -> None:
     # Donor A has 10 Microglia nuclei (passes min_nuclei=10), Donor B has 4 (must be dropped)
     n_a, n_b = 10, 4

@@ -25,5 +25,10 @@ All notable changes to `sud-fm-benchmark` are documented here alongside human ap
 - Implemented donor uniqueness validation, strict zero-overlap donor-grouped stratified CV (`build_donor_cv_splits`) with small-cohort fold adaptation, naive nucleus-level CV (`build_naive_nucleus_cv_splits`) for $\Delta_{\text{leak}}$ ablation, cross-substance transfer splits (`build_cross_substance_split`), donor-level label permutations (`generate_donor_label_permutations`), and exact Phipson & Smyth (2010, PMID:21044043) $(b+1)/(B+1)$ permutation p-values (`exact_permutation_pvalue`) in `splits.py`.
 - Promoted both T4 Stage 04 Red tests to Green and added 6 new unit tests in `tests/unit/test_t4_splits.py`.
 
+### Ticket T5 (`feat/t5-baselines`)
+- Implemented fold-safe training-only HVG selection and sign-canonicalized full-SVD PCA (`baselines/pca_linear.py`), zero-dense sparse CSR pseudobulk aggregation + PyDESeq2/CollecTRI TF runner (`baselines/pseudobulk_de.py`), and fold-safe unsupervised scVI + scArches query projection (`baselines/scvi_model.py`).
+- Promoted all 4 T5 Stage 04 Red tests (including end-to-end synthetic smoke, PCA determinism regression, and sparse pseudobulk memory profile) to Green and added 4 unit tests in `tests/unit/test_t5_baselines.py`.
+
+
 
 

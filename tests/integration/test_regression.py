@@ -7,7 +7,6 @@ from pathlib import Path
 import anndata as ad
 import numpy as np
 import pandas as pd
-import pytest
 
 from sud_fm_bench.baselines.pca_linear import fit_transform_hvg_pca
 from sud_fm_bench.config import load_study_config
@@ -16,7 +15,6 @@ from sud_fm_bench.splits import build_donor_cv_splits
 REPO_ROOT = Path(__file__).resolve().parents[2]
 
 
-@pytest.mark.xfail(strict=True, raises=NotImplementedError, reason="Stage 04 Red test -> T4-T5")
 def test_pca_baseline_deterministic_across_repeated_runs(
     synthetic_dlpfc_bundle: tuple[ad.AnnData, pd.DataFrame],
 ) -> None:

@@ -13,7 +13,6 @@ from scipy import sparse
 from sud_fm_bench.baselines.pseudobulk_de import aggregate_pseudobulk_counts
 
 
-@pytest.mark.xfail(strict=True, raises=NotImplementedError, reason="Stage 04 Red test -> T5")
 def test_pseudobulk_aggregation_stays_sparse_without_dense_spike() -> None:
     """Ensure pseudobulk summing on 10,000 x 5,000 sparse CSR never triggers a dense spike."""
     rng = np.random.default_rng(7)
