@@ -34,6 +34,11 @@ All notable changes to `sud-fm-benchmark` are documented here alongside human ap
 - Authored Google Colab T4 GPU notebooks `notebooks/01_colab_t4_geneformer.ipynb` and `notebooks/02_colab_t4_scgpt.ipynb` embedding all PubMed PMIDs and 1–2 sentence rationales from `docs/methods/parameter_justifications.md`.
 - Promoted both T6 Stage 04 Red tests to Green and added 4 tests in `tests/unit/test_t6_foundation_models.py`.
 
+### Ticket T7 (`feat/t7-evaluation-suite`)
+- Implemented row-order-invariant donor embedding pooling (`evaluation/pooling.py`: `l2_mean`, `trimmed_mean_10pct`, `mean`), small-sample probability calibration (`evaluation/calibration.py`: Temperature scaling, Platt scaling, Brier, NLL, `M=5` equal-frequency quantile ECE, Van Calster logistic slope/intercept), and nested donor-CV L2 probes + naive nucleus-CV $\Delta_{\text{leak}}$ ablation + stratified bootstrap CIs (`evaluation/classification.py`).
+- Promoted the final 4 Stage 04 Red tests (including null donor random-effect $\Delta_{\text{leak}}$ exposure and positive glial `NFKB1`/`STAT3` recovery) to **100% Green** and added 3 unit tests in `tests/unit/test_t7_evaluation.py`.
+
+
 
 
 
