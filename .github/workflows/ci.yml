@@ -37,3 +37,6 @@ jobs:
 
       - name: Run CPU test suite
         run: uv run pytest -m "not gpu and not slow"
+
+      - name: Run end-to-end synthetic smoke pipeline
+        run: uv run sud-fm-bench run-smoke --output-dir /tmp/sud_fm_smoke_ci

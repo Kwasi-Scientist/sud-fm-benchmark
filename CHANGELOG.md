@@ -38,6 +38,11 @@ All notable changes to `sud-fm-benchmark` are documented here alongside human ap
 - Implemented row-order-invariant donor embedding pooling (`evaluation/pooling.py`: `l2_mean`, `trimmed_mean_10pct`, `mean`), small-sample probability calibration (`evaluation/calibration.py`: Temperature scaling, Platt scaling, Brier, NLL, `M=5` equal-frequency quantile ECE, Van Calster logistic slope/intercept), and nested donor-CV L2 probes + naive nucleus-CV $\Delta_{\text{leak}}$ ablation + stratified bootstrap CIs (`evaluation/classification.py`).
 - Promoted the final 4 Stage 04 Red tests (including null donor random-effect $\Delta_{\text{leak}}$ exposure and positive glial `NFKB1`/`STAT3` recovery) to **100% Green** and added 3 unit tests in `tests/unit/test_t7_evaluation.py`.
 
+### Ticket T8 (`feat/t8-snakemake-smoke-figures`)
+- Implemented end-to-end synthetic smoke orchestrator (`pipeline.py`) and headless publication figures (`figures.py`: `fig1_donor_vs_naive_auroc.png` & `fig2_calibration_summary.png`) with full FAIR4RS SHA-256 provenance export.
+- Wired `sud-fm-bench run-smoke` into `cli.py`, `workflows/Snakefile`, and GitHub Actions CI (`.github/workflows/ci.yml`), added Open-in-Colab badges & T4 pilot instructions to `README.md`, and added end-to-end CLI/figure/provenance tests in `tests/integration/test_t8_smoke_cli_figures.py`.
+
+
 
 
 
