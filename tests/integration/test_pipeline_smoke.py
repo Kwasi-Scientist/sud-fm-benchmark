@@ -35,7 +35,6 @@ def test_synthetic_dlpfc_fixture_meets_anndata_contract(
     assert len(gencode_df) == 200
 
 
-@pytest.mark.xfail(strict=True, raises=NotImplementedError, reason="Stage 04 Red test -> T3")
 def test_hiv_positive_donor_is_strictly_excluded_and_audited(
     synthetic_dlpfc_with_hiv_adata: ad.AnnData,
 ) -> None:

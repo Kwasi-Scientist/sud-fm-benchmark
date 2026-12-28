@@ -30,7 +30,6 @@ def test_donor_cv_has_zero_donor_overlap_across_all_seeds(
         assert len(set(fold.train_idx).intersection(set(fold.test_idx))) == 0
 
 
-@pytest.mark.xfail(strict=True, raises=NotImplementedError, reason="Stage 04 Red test -> T3")
 @settings(max_examples=10, deadline=None)
 @given(seed=st.integers(min_value=0, max_value=10_000))
 def test_raw_csr_counts_invariant_rejects_negative_or_float(seed: int) -> None:
@@ -39,6 +38,15 @@ def test_raw_csr_counts_invariant_rejects_negative_or_float(seed: int) -> None:
     adata = ad.AnnData(X=mat.astype(np.float32))
     adata.layers["counts"] = mat
     assert_raw_csr_integer_counts(adata, layer="counts")
+
+    with pytest.raises(ValueError):
+        assert_raw_csr_integer_counts(adata, layer=None)
+
+    neg_dense = mat.toarray()
+    neg_dense[0, 0] = -1
+    adata.layers["neg"] = sparse.csr_matrix(neg_dense, dtype=np.int32)
+    with pytest.raises(ValueError):
+        assert_raw_csr_integer_counts(adata, layer="neg")
 
 
 @pytest.mark.xfail(strict=True, raises=NotImplementedError, reason="Stage 04 Red test -> T7")
