@@ -6,7 +6,6 @@ from pathlib import Path
 
 import anndata as ad
 import pandas as pd
-import pytest
 
 from sud_fm_bench.config import load_study_config
 from sud_fm_bench.foundation.geneformer_embed import extract_geneformer_embeddings
@@ -31,7 +30,6 @@ def test_2x2_fm_configs_enforce_t4_sdpa_and_gene_contracts() -> None:
         assert m.duplicate_symbol_policy == "sum_raw_counts"
 
 
-@pytest.mark.xfail(strict=True, raises=NotImplementedError, reason="Stage 04 Red test -> T6a")
 def test_geneformer_extractor_contract_red(
     synthetic_dlpfc_bundle: tuple[ad.AnnData, pd.DataFrame],
 ) -> None:
@@ -42,7 +40,6 @@ def test_geneformer_extractor_contract_red(
     assert not emb.isna().any().any()
 
 
-@pytest.mark.xfail(strict=True, raises=NotImplementedError, reason="Stage 04 Red test -> T6b")
 def test_scgpt_extractor_contract_red(
     synthetic_dlpfc_bundle: tuple[ad.AnnData, pd.DataFrame],
 ) -> None:

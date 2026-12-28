@@ -29,6 +29,12 @@ All notable changes to `sud-fm-benchmark` are documented here alongside human ap
 - Implemented fold-safe training-only HVG selection and sign-canonicalized full-SVD PCA (`baselines/pca_linear.py`), zero-dense sparse CSR pseudobulk aggregation + PyDESeq2/CollecTRI TF runner (`baselines/pseudobulk_de.py`), and fold-safe unsupervised scVI + scArches query projection (`baselines/scvi_model.py`).
 - Promoted all 4 T5 Stage 04 Red tests (including end-to-end synthetic smoke, PCA determinism regression, and sparse pseudobulk memory profile) to Green and added 4 unit tests in `tests/unit/test_t5_baselines.py`.
 
+### Tickets T6a & T6b (`feat/t6-foundation-models-colab`)
+- Implemented `foundation/geneformer_embed.py` (`Geneformer-V1-10M` i2048 & `Geneformer-V2-104M` i4096 Ensembl preparation, VRAM-guarded fp16 pretrained extraction, and deterministic CPU contract path) and `foundation/scgpt_embed.py` (`scGPT_human` & `scGPT_brain` duplicate-HGNC raw UMI summing, strict Colab T4 `fast_transformer=False` / `pytorch_sdpa` guard, 51-bin expression binning, and deterministic CPU contract path).
+- Authored Google Colab T4 GPU notebooks `notebooks/01_colab_t4_geneformer.ipynb` and `notebooks/02_colab_t4_scgpt.ipynb` embedding all PubMed PMIDs and 1–2 sentence rationales from `docs/methods/parameter_justifications.md`.
+- Promoted both T6 Stage 04 Red tests to Green and added 4 tests in `tests/unit/test_t6_foundation_models.py`.
+
+
 
 
 
