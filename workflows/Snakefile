@@ -1,10 +1,14 @@
-# Reproducible Snakemake DAG for Project 10 (wired in Ticket T8)
+# Reproducible Snakemake DAG for Project 10 (Ticket T8)
 configfile: "configs/smoke_synthetic.yaml"
 
 
 rule all:
     input:
-        "outputs/config_validated.ok"
+        "outputs/config_validated.ok",
+        "outputs/smoke/benchmark_metrics.csv",
+        "outputs/smoke/fig1_donor_vs_naive_auroc.png",
+        "outputs/smoke/fig2_calibration_summary.png",
+        "outputs/smoke/run_provenance.json",
 
 
 rule validate_configs:
@@ -12,3 +16,17 @@ rule validate_configs:
         touch("outputs/config_validated.ok")
     shell:
         "sud-fm-bench validate-configs --study configs/study.yaml"
+
+
+rule run_synthetic_smoke:
+    input:
+        "outputs/config_validated.ok"
+    output:
+        metrics="outputs/smoke/benchmark_metrics.csv",
+        qc="outputs/smoke/qc_donor_summary.csv",
+        pseudobulk="outputs/smoke/pseudobulk_summary.csv",
+        fig1="outputs/smoke/fig1_donor_vs_naive_auroc.png",
+        fig2="outputs/smoke/fig2_calibration_summary.png",
+        provenance="outputs/smoke/run_provenance.json",
+    shell:
+        "sud-fm-bench run-smoke --output-dir outputs/smoke --study configs/smoke_synthetic.yaml"

@@ -23,8 +23,19 @@ On multi-donor human post-mortem dorsolateral prefrontal cortex (DLPFC, BA9/BA46
 uv sync --frozen --dev
 uv run ruff check .
 uv run ruff format --check .
-uv run pytest
+uv run pytest -m "not gpu and not slow"
+uv run sud-fm-bench run-smoke --output-dir outputs/smoke
 ```
+
+## Google Colab T4 GPU Notebooks (Real-Cohort Execution)
+- **Notebook 01 (Geneformer-V1-10M i2048 & V2-104M i4096):**
+  [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Kwasi-Scientist/sud-fm-benchmark/blob/main/notebooks/01_colab_t4_geneformer.ipynb)
+- **Notebook 02 (scGPT_human & scGPT_brain — PyTorch SDPA, `fast_transformer=False`):**
+  [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Kwasi-Scientist/sud-fm-benchmark/blob/main/notebooks/02_colab_t4_scgpt.ipynb)
+
+### Recommended Real-Data Pilot Order
+1. **Small T4 Pilot (~10–15 min):** Start with `GSE141552` (Brenner et al. AUD PFC, 7 donors) or a 2,000-nucleus slice of `GSE247416` (Warden et al. AUD DLPFC) staged in Google Drive under `MyDrive/sud_fm_benchmark/data/processed/harmonized_dlpfc_45k.h5ad` to verify checkpoint downloads, `< 13.0 GB` peak VRAM, `0 NaNs`, and `.parquet` + provenance export.
+2. **Full Harmonized Corpus:** Run the 45,000-nucleus donor-balanced corpus across `GSE247416`, `GSE141552`, `U01DA053630_rana` (HIV-negative OUD), PsychAD HBCC controls, and the ADR-001 CUD caudate glial arm (`PMC11982542`).
 
 ## Governance & Data Privacy
 Only open-access, de-identified human post-mortem snRNA-seq count matrices are ingested (GEO, NeMO Archive open HTTP, CELLxGENE). Controlled-access dbGaP genotypes and raw FASTQs with identifiable variants are strictly out of scope.
