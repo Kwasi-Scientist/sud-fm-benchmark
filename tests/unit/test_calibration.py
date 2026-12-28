@@ -3,13 +3,11 @@
 from __future__ import annotations
 
 import numpy as np
-import pytest
 
 from sud_fm_bench.evaluation.calibration import compute_calibration_metrics
 from sud_fm_bench.splits import exact_permutation_pvalue
 
 
-@pytest.mark.xfail(strict=True, raises=NotImplementedError, reason="Stage 04 Red test -> T7")
 def test_calibration_metrics_analytical_values() -> None:
     y_true = np.array([0, 0, 0, 0, 0, 1, 1, 1, 1, 1], dtype=np.int64)
     y_prob = np.array([0.1, 0.1, 0.2, 0.2, 0.3, 0.7, 0.8, 0.8, 0.9, 0.9], dtype=np.float64)

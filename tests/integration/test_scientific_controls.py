@@ -6,7 +6,6 @@ from pathlib import Path
 
 import anndata as ad
 import numpy as np
-import pytest
 
 from sud_fm_bench.config import load_study_config
 from sud_fm_bench.evaluation.classification import evaluate_representation_donor_cv
@@ -14,7 +13,6 @@ from sud_fm_bench.evaluation.classification import evaluate_representation_donor
 REPO_ROOT = Path(__file__).resolve().parents[2]
 
 
-@pytest.mark.xfail(strict=True, raises=NotImplementedError, reason="Stage 04 Red test -> T7")
 def test_null_donor_random_effects_expose_naive_pseudoreplication_inflation(
     synthetic_null_donor_re_adata: ad.AnnData,
 ) -> None:
@@ -43,7 +41,6 @@ def test_null_donor_random_effects_expose_naive_pseudoreplication_inflation(
     assert (naive_score.auroc - donor_score.auroc) > 0.15
 
 
-@pytest.mark.xfail(strict=True, raises=NotImplementedError, reason="Stage 04 Red test -> T7")
 def test_positive_glial_nfkb1_stat3_signal_is_recovered_under_donor_cv(
     synthetic_positive_glial_adata: ad.AnnData,
 ) -> None:
