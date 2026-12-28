@@ -67,7 +67,7 @@ def filter_donors_with_audit(
         if qc_cfg.require_hiv_negative
         else np.ones(adata.n_obs, dtype=bool)
     )
-    region_clean = obs["brain_region"].fillna("").astype(str).str.strip()
+    region_clean = obs["brain_region"].astype("object").fillna("").astype(str).str.strip()
     region_ok = region_clean.isin(allowed_regions).to_numpy(dtype=bool)
     keep_mask = hiv_ok & region_ok
 

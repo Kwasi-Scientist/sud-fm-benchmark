@@ -145,9 +145,11 @@ def extract_geneformer_embeddings(
             prep.obs["cell_obs_id"] = prep.obs_names.astype(str)
             prep.write_h5ad(h5ad_dir / "cohort.h5ad")
 
+            model_version = "V1" if ckpt_cfg.context_length == 2048 else "V2"
             tokenizer = TranscriptomeTokenizer(
                 custom_attr_name_dict={"cell_obs_id": "cell_obs_id"},
                 model_input_size=ckpt_cfg.context_length,
+                model_version=model_version,
             )
             tokenizer.tokenize_data(
                 data_directory=str(h5ad_dir),
@@ -164,6 +166,7 @@ def extract_geneformer_embeddings(
                 emb_layer=-1,
                 emb_label=["cell_obs_id"],
                 forward_batch_size=ckpt_cfg.t4_batch_size,
+                model_version=model_version,
                 nproc=1,
             )
             emb_table = extractor.extract_embs(

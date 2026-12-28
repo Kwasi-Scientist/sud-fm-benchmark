@@ -58,7 +58,7 @@ def _harmonize_cell_classes(
             exact_lookup[alias] = canonical
             lower_lookup[alias.lower()] = canonical
 
-    raw_labels = obs[source_col].fillna("").astype(str).str.strip()
+    raw_labels = obs[source_col].astype("object").fillna("").astype(str).str.strip()
     mapped: list[str] = []
     unmapped: set[str] = set()
     for label in raw_labels:
@@ -101,7 +101,12 @@ def compute_qc_and_filter(
         mt_mask = guarded.var["is_mt"].to_numpy(dtype=bool)
     elif "gene_symbol" in guarded.var.columns:
         mt_mask = (
-            guarded.var["gene_symbol"].fillna("").astype(str).str.upper().str.startswith("MT-")
+            guarded.var["gene_symbol"]
+            .astype("object")
+            .fillna("")
+            .astype(str)
+            .str.upper()
+            .str.startswith("MT-")
         ).to_numpy(dtype=bool)
     else:
         mt_mask = guarded.var_names.astype(str).str.upper().str.startswith("MT-").to_numpy()
