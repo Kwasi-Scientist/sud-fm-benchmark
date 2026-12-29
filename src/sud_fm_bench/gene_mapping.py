@@ -70,10 +70,12 @@ def map_ensembl_to_hgnc(
     mapped_mask = aligned["gene_symbol"].notna() & (
         aligned["gene_symbol"].astype(str).str.strip() != ""
     )
-    mapped.var["gene_symbol"] = aligned["gene_symbol"].fillna("").astype(str).to_numpy()
+    mapped.var["gene_symbol"] = (
+        aligned["gene_symbol"].astype("object").fillna("").astype(str).to_numpy()
+    )
     if "gene_biotype" in aligned.columns:
         mapped.var["gene_biotype"] = (
-            aligned["gene_biotype"].fillna("unknown").astype(str).to_numpy()
+            aligned["gene_biotype"].astype("object").fillna("unknown").astype(str).to_numpy()
         )
     mapped.var["is_mapped_ensembl"] = mapped_mask.to_numpy(dtype=bool)
     mapped.var["is_mt"] = (
@@ -109,6 +111,63 @@ def map_ensembl_to_hgnc(
     return mapped, audit
 
 
+def deduplicate_ensembl_features(
+    counts_csr: sparse.csr_matrix,
+    raw_ensembl_ids: list[str],
+    raw_gene_symbols: list[str],
+) -> tuple[sparse.csr_matrix, pd.DataFrame]:
+    """Strip Ensembl versions and sum sparse CSR raw integer counts across PAR_Y/duplicate IDs."""
+    if not sparse.isspmatrix_csr(counts_csr):
+        counts_csr = counts_csr.tocsr()
+    if counts_csr.shape[1] != len(raw_ensembl_ids) or len(raw_ensembl_ids) != len(raw_gene_symbols):
+        raise ValueError("counts_csr columns, raw_ensembl_ids, and raw_gene_symbols must align.")
+
+    stripped = np.array([strip_ensembl_version(e) for e in raw_ensembl_ids], dtype=object)
+    unique_ids, inverse = np.unique(stripped, return_inverse=True)
+
+    if len(unique_ids) == len(stripped):
+        var_df = pd.DataFrame(
+            {
+                "ensembl_id": stripped.astype(str),
+                "gene_symbol": [str(s) for s in raw_gene_symbols],
+                "is_mt": [str(s).upper().startswith("MT-") for s in raw_gene_symbols],
+            },
+            index=pd.Index(stripped.astype(str), name="ensembl_id"),
+        )
+        return counts_csr.astype(np.int32, copy=False), var_df
+
+    first_pos = np.empty(len(unique_ids), dtype=np.int64)
+    for col_idx in range(len(stripped) - 1, -1, -1):
+        first_pos[inverse[col_idx]] = col_idx
+    order = np.argsort(first_pos, kind="mergesort")
+    ordered_ids = unique_ids[order].astype(str)
+    ordered_symbols = [str(raw_gene_symbols[int(first_pos[i])]) for i in order]
+
+    remap = np.empty(len(order), dtype=np.int64)
+    remap[order] = np.arange(len(order), dtype=np.int64)
+    col_targets = remap[inverse]
+
+    g_mat = sparse.csr_matrix(
+        (
+            np.ones(len(stripped), dtype=np.int32),
+            (np.arange(len(stripped), dtype=np.int64), col_targets),
+        ),
+        shape=(len(stripped), len(ordered_ids)),
+        dtype=np.int32,
+    )
+    dedup_counts = (counts_csr.astype(np.int32) @ g_mat).tocsr().astype(np.int32)
+    dedup_counts.eliminate_zeros()
+    var_df = pd.DataFrame(
+        {
+            "ensembl_id": ordered_ids,
+            "gene_symbol": ordered_symbols,
+            "is_mt": [sym.upper().startswith("MT-") for sym in ordered_symbols],
+        },
+        index=pd.Index(ordered_ids, name="ensembl_id"),
+    )
+    return dedup_counts, var_df
+
+
 def collapse_duplicate_hgnc_counts(adata: ad.AnnData) -> ad.AnnData:
     """Sum raw CSR integer counts across Ensembl IDs sharing the same HGNC symbol for scGPT."""
     if "gene_symbol" not in adata.var.columns:
@@ -118,7 +177,9 @@ def collapse_duplicate_hgnc_counts(adata: ad.AnnData) -> ad.AnnData:
     if not sparse.isspmatrix_csr(raw_mat):
         raise ValueError("collapse_duplicate_hgnc_counts requires sparse CSR raw counts.")
 
-    symbols = adata.var["gene_symbol"].fillna("").astype(str).str.strip().to_numpy()
+    symbols = (
+        adata.var["gene_symbol"].astype("object").fillna("").astype(str).str.strip().to_numpy()
+    )
     valid_indices = np.flatnonzero(symbols != "")
     if len(valid_indices) == 0:
         raise ValueError("No valid non-empty HGNC gene_symbol entries to collapse.")
